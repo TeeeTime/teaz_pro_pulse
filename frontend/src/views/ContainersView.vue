@@ -178,14 +178,14 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
-    <p v-if="error" class="containers__message containers__message--error" role="alert">{{ error }}</p>
+    <p v-if="error" class="notice notice--error" role="alert">{{ error }}</p>
 
-    <p v-if="forbidden" class="containers__message">
+    <p v-if="forbidden" class="notice">
       Managing containers needs the <strong>pulse-admin</strong> role in Keycloak. Ask an admin to assign it, then
       sign in again.
     </p>
-    <p v-else-if="!loaded" class="containers__message">Loading…</p>
-    <p v-else-if="!containers.length && !error" class="containers__message">
+    <p v-else-if="!loaded" class="notice">Loading…</p>
+    <p v-else-if="!containers.length && !error" class="notice">
       No managed containers. Containers show up here once they carry the
       <code>pro.teaz.pulse.app</code> label.
     </p>
@@ -263,20 +263,7 @@ onBeforeUnmount(() => {
   color: var(--color-text-secondary);
 }
 
-.containers__message {
-  margin-bottom: 16px;
-  padding: 12px 16px;
-  font-size: 0.9rem;
-  color: var(--color-text-primary);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-}
-
-.containers__message--error {
-  border-left: 3px solid var(--color-status-critical);
-}
-
-.containers__message code {
+.notice code {
   font-size: 0.85em;
 }
 

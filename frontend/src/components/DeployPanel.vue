@@ -47,7 +47,7 @@ watch(
       <button
         v-if="job.state !== 'running'"
         type="button"
-        class="deploy-panel__close"
+        class="btn btn--small deploy-panel__close"
         @click="emit('close')"
       >
         Close
@@ -94,23 +94,6 @@ watch(
 
 .deploy-panel__close {
   margin-left: auto;
-  padding: 2px 10px;
-  font: inherit;
-  font-size: 0.8rem;
-  color: var(--color-text-primary);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-}
-
-.deploy-panel__close:hover {
-  background-color: var(--color-surface-hover);
-}
-
-.deploy-panel__close:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 1px;
 }
 
 .deploy-panel__log {

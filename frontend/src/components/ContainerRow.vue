@@ -86,7 +86,7 @@ onBeforeUnmount(() => clearTimeout(confirmTimer))
       <button
         v-if="!running"
         type="button"
-        class="container-row__button"
+        class="btn container-row__button"
         :disabled="busy"
         @click="request('start')"
       >
@@ -95,8 +95,8 @@ onBeforeUnmount(() => clearTimeout(confirmTimer))
       <template v-else>
         <button
           type="button"
-          class="container-row__button"
-          :class="{ 'container-row__button--confirm': confirming === 'restart' }"
+          class="btn container-row__button"
+          :class="{ 'btn--primary': confirming === 'restart' }"
           :disabled="busy"
           @click="request('restart')"
         >
@@ -105,8 +105,8 @@ onBeforeUnmount(() => clearTimeout(confirmTimer))
         <button
           v-if="!container.protected"
           type="button"
-          class="container-row__button"
-          :class="{ 'container-row__button--confirm': confirming === 'stop' }"
+          class="btn container-row__button"
+          :class="{ 'btn--primary': confirming === 'stop' }"
           :disabled="busy"
           @click="request('stop')"
         >
@@ -184,44 +184,9 @@ onBeforeUnmount(() => clearTimeout(confirmTimer))
   gap: 8px;
 }
 
-.container-row__button {
-  padding: 6px 12px;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--color-text-primary);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast);
-}
-
-.container-row__button:hover:not(:disabled) {
-  background-color: var(--color-surface-hover);
-}
-
-.container-row__button:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 1px;
-}
-
+/* Busy while a start, restart or stop runs. */
 .container-row__button:disabled {
   cursor: progress;
-  opacity: 0.5;
-}
-
-.container-row__button--confirm {
-  color: var(--color-text-on-accent);
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
-.container-row__button--confirm:hover:not(:disabled) {
-  background-color: var(--color-accent-hover);
 }
 
 /* Widths of the surrounding list (a query container, see ContainersView).
